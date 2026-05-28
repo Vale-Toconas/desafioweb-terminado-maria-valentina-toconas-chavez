@@ -1,0 +1,201 @@
+:root {
+    /* Paleta de colores celestes y divertidos */
+    --bg-color: #e0f2fe;        /* Celeste muy claro y limpio */
+    --card-bg: #ffffff;         /* Tarjetas blancas para que contrasten */
+    --text-main: #0369a1;       /* Azul/celeste oscuro para textos */
+    --text-muted: #0284c7;     /* Celeste intermedio */
+    --accent: #0ea5e9;          /* Celeste brillante para botones */
+    --accent-hover: #0284c7;    /* Celeste más oscuro al pasar el mouse */
+    --github-color: #334155;    /* Gris pizarra para el botón de GitHub */
+    --github-hover: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Aplicamos la tipografía de burbuja "Fredoka" */
+    font-family: 'Fredoka', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Capa trasera para el patrón de emojis */
+.emoji-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.15; /* Sutil para que no moleste la lectura */
+    font-size: 3rem;
+    padding: 1rem;
+    word-break: break-all;
+    user-select: none;
+    pointer-events: none;
+    line-height: 1.6;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 800px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    /* Degradado de celestes a morado suave */
+    background: linear-gradient(to right, #0284c7, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1100px;
+    z-index: 1;
+}
+
+/* Configuración de los recuadros (Cards) */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 24px; /* Súper redondeado estilo burbuja */
+    padding: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.15);
+    /* Transición suave para el tamaño y la sombra */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 3px solid #bae6fd; /* Borde celeste pastel */
+}
+
+/* Efecto de agrandado "Pop" al pasar el mouse */
+.card:hover {
+    transform: scale(1.08); /* Se agranda un 8% */
+    box-shadow: 0 20px 35px -10px rgba(14, 165, 233, 0.3);
+    border-color: var(--accent);
+}
+
+.card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    color: #0369a1;
+    border-bottom: 3px dotted #bae6fd; /* Línea de puntos divertida */
+    padding-bottom: 0.75rem;
+    text-align: center;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* Botones estilo burbuja */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    border-radius: 50px; /* Completamente redondeados */
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Pequeño salto al flotar sobre el botón */
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 6px 12px rgba(14, 165, 233, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--github-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--github-hover);
+    box-shadow: 0 6px 12px rgba(51, 65, 85, 0.4);
+}
+
+footer {
+    margin-top: 4rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    z-index: 1;
+}
+/* --- ENCABEZADO CON MOVIMIENTO --- */
+.header-divertido {
+    text-align: center;
+    background-color: #e8f5f5; /* Verde pastel suave */
+    border: 4px dashed #4981e9;
+    border-radius: 30px;
+    padding: 35px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 0px #b2dfdb;
+}
+
+.titulo-animado {
+    font-size: 3rem;
+    color: #00796b;
+    text-shadow: 2px 2px 0px #106adf, 4px 4px 0px #6af0e2;
+    display: inline-block;
+    animation: flotarGatito 2.5s infinite ease-in-out;
+}
+
+.header-divertido h2 {
+    color: #004d40;
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+.autor {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #ffffff;
+    background-color: #00796b;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+}
